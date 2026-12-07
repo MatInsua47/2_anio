@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2 Años Juntos ❤️</title>
+  <style>
+    :root {
+      --bg: #110f17;
+      --card: #1b1824;
+      --card-border: #2d283b;
+      --primary: #ff4d6d;
+      --primary-hover: #ff3358;
+      --secondary: #ff8fa3;
+      --text: #f5f3f7;
+      --muted: #a69eb8;
+      --ok: #2ec4b6;
+      --bad: #ff6b6b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #23192d 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 60px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 77, 109, 0.15);
+      color: var(--secondary);
+      border: 1px solid rgba(255, 77, 109, 0.35);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    /* Contador en vivo */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .time-num {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Trivia */
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.35s ease;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(255, 77, 109, 0.1);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: rgba(46, 196, 182, 0.16);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--bad);
+      background: rgba(255, 107, 107, 0.16);
+    }
+
+    .feedback {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--secondary);
+      min-height: 20px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 16px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Sección Sorpresa */
+    .locked-box {
+      text-align: center;
+      padding: 12px 6px;
+      color: var(--muted);
+    }
+
+    .lock-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .surprise-reveal {
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .love-note {
+      background: rgba(255, 77, 109, 0.08);
+      border-left: 3px solid var(--primary);
+      padding: 16px;
+      border-radius: 0 12px 12px 0;
+      margin: 14px 0;
+      line-height: 1.6;
+      font-size: 0.97rem;
+      white-space: pre-line;
+    }
+
+    .voucher {
+      margin-top: 16px;
+      border: 1.5px dashed var(--secondary);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .voucher strong {
+      color: var(--secondary);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .voucher span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Partículas flotantes */
+    .heart-particle {
+      position: fixed;
+      bottom: -20px;
+      font-size: 1.4rem;
+      pointer-events: none;
+      animation: floatHeart 3.2s ease-in forwards;
+      z-index: 999;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-105vh) rotate(25deg) scale(1.3);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- HEADER + CONTADOR -->
+    <section class="card">
+      <span class="badge" id="badge-nombres">2° Aniversario ❤️</span>
+      <h1 id="titulo-principal">2 años aguantándonos</h1>
+      <p class="subtitle">Tiempo exacto desde que arrancamos (y todavía no saliste corriendo):</p>
+
+      <div class="counter-grid">
+        <div class="time-box">
+          <span class="time-num" id="dias">0</span>
+          <span class="time-label">Días</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="horas">00</span>
+          <span class="time-label">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="minutos">00</span>
+          <span class="time-label">Min</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="segundos">00</span>
+          <span class="time-label">Seg</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRIVIA DE PAREJA -->
+    <section class="card" id="seccion-trivia">
+      <h2>¿Cuánto te acordás del principio?</h2>
+      <p class="subtitle" id="trivia-sub">Respondé estas preguntas para desbloquear el final.</p>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div id="quiz-body">
+        <div class="question-text" id="question-text"></div>
+        <div class="options" id="options-container"></div>
+        <div class="feedback" id="feedback-text"></div>
+        <button class="btn-primary hidden" id="next-btn">Siguiente pregunta →</button>
+      </div>
+
+      <div id="quiz-result" class="hidden">
+        <p class="question-text" id="result-title"></p>
+        <p class="subtitle" id="result-desc"></p>
+        <button class="btn-primary" id="unlock-btn">Desbloquear mensaje final 🎁</button>
+      </div>
+    </section>
+
+    <!-- MENSAJE SORPRESA -->
+    <section class="card">
+      <div id="sorpresa-bloqueada" class="locked-box">
+        <span class="lock-icon">🔒</span>
+        <p><strong>Sorpresa bloqueada</strong></p>
+        <p class="subtitle">Terminá la trivia de arriba para abrirla, mi amor.</p>
+      </div>
+
+      <div id="sorpresa-desbloqueada" class="hidden surprise-reveal">
+        <span class="badge">Desbloqueado ✨</span>
+        <h2>Para vos, bombona</h2>
+        <div class="love-note" id="mensaje-final-texto"></div>
+
+        <div class="voucher">
+          <strong id="vale-titulo">🎟️ VALE POR LO QUE QUIERAS</strong>
+          <span id="vale-desc">Canjeable hoy mismo puertas adentro, sin excusas.</span>
+        </div>
+
+        <button class="btn-primary" id="hearts-btn">Tirar más corazones ❤️</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. CONFIGURACIÓN RÁPIDA (EDITÁ ESTO)
+    // ==========================================
+    const CONFIG = {
+      // Formato: 'AAAA-MM-DDTHH:MM:SS' (ajustá el día y hora exactos si querés)
+      fechaInicio: "2024-12-07T00:00:00",
+      titulo: "2 años aguantándonos, Sofi",
+      badge: "Matt & Sofi • 2 Años",
+
+      preguntas: [
+        {
+          pregunta: "1. Cuando nos conocimos y yo me desaparecí por un tiempo, ¿Por qué volvimos a hablar?",
+          opciones: [
+            "Nunca dejamos de hablar",
+            "Nos vimos en la calle y nos pusimos a hablar",
+            "Te respondí una historia random",
+            "Nos volvimos a ver donde nos conocimos (en lo de Mia)"
+          ],
+          correcta: 2,
+          feedbackOk: "Me sorprende que lo recuerdes.",
+          feedbackMal: "¿Cómo que esa? Jsjsjs amo tu memoria, pero no es esa."
+        },
+        {
+          pregunta: "2. ¿Cuál fue el primer alfajor que te regalé?",
+          opciones: [
+            "Fantoche triple de chocolate, por supuesto.",
+            "Gualmallen negro, claro.",
+            "Rasta negro, obvio.",
+            "Ninguno, fue negro pero ninguno de esos."
+          ],
+          correcta: 2,
+          feedbackOk: "¿Cómo olvidarlo? Hasta lo subiste a tu historia (lo resubí y todos se enteraron de lo nuestro).",
+          feedbackMal: "Mmm... respuesta incorrecta. Sabés perfectamente que sos vos."
+        },
+        {
+          pregunta: "3. ¿Quién estaba la primera vez que pasé a tu casa?",
+          opciones: [
+            "tu mamá, Nico y Agus.",
+            "Todos, como siempre.",
+            "Agus.",
+            "Nadie, solo nosotros."
+          ],
+          correcta: 2,
+          feedbackOk: "Siii, que verguenza me dió esse día.",
+          feedbackMal: "Noo, solo Agus (gracias a dios, que verguenza si no)."
+        },
+        {
+          pregunta: "4. ¿Cuál fue nuestra primera foto juntos?",
+          opciones: [
+            "Los dos acostados en la cama, apoyando tu cabeza en mi pecho.",
+            "Ambos sentados en el comedor, con una remera del city (tú) y una de river (yo)",
+            "Un beso en el sofá grande de tu casa, vos con mi remera y yo con la tuya.",
+            "La primera vez que fuimos a la pileta (cerca de la 31) festejando tu cumple."
+          ],
+          correcta: 0,
+          feedbackOk: "Sos una geniaa. no creía que lo recordaras, pero sí. Amo esa foto, el principio de todo.",
+          feedbackMal: "Jajajaj, no te preocupes, yo tampoco lo recuerdo."
+        }
+      ],
+
+      mensajeFinal: `Dos años ya juntos y no los cambio por nada. Gracias por bancarme, por hacerme reír todos los días y por ser mi compañera en todo.
+
+Te amo muchísimo, mi vida.`,
+
+      valeTitulo: "🎟️ VALE POR LO QUE QUIERAS",
+      valeDesc: "Válido hoy apenas termines de leer la carta. Sin devoluciones."
+    };
+
+    // ==========================================
+    // 2. LÓGICA DEL CONTADOR EN VIVO
+    // ==========================================
+    document.getElementById("titulo-principal").textContent = CONFIG.titulo;
+    document.getElementById("badge-nombres").textContent = CONFIG.badge;
+    document.getElementById("mensaje-final-texto").textContent = CONFIG.mensajeFinal;
+    document.getElementById("vale-titulo").textContent = CONFIG.valeTitulo;
+    document.getElementById("vale-desc").textContent = CONFIG.valeDesc;
+
+    const inicioMs = new Date(CONFIG.fechaInicio).getTime();
+
+    function actualizarContador() {
+      const ahora = Date.now();
+      const diff = Math.max(0, ahora - inicioMs);
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diff / (1000 * 60)) % 60);
+      const segundos = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("dias").textContent = dias;
+      document.getElementById("horas").textContent = String(horas).padStart(2, "0");
+      document.getElementById("minutos").textContent = String(minutos).padStart(2, "0");
+      document.getElementById("segundos").textContent = String(segundos).padStart(2, "0");
+    }
+
+    actualizarContador();
+    setInterval(actualizarContador, 1000);
+
+    // ==========================================
+    // 3. LÓGICA DE LA TRIVIA
+    // ==========================================
+    let indiceActual = 0;
+    let puntaje = 0;
+
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+    const feedbackText = document.getElementById("feedback-text");
+    const nextBtn = document.getElementById("next-btn");
+    const progressBar = document.getElementById("progress-bar");
+    const quizBody = document.getElementById("quiz-body");
+    const quizResult = document.getElementById("quiz-result");
+
+    function renderPregunta() {
+      const item = CONFIG.preguntas[indiceActual];
+      const progreso = (indiceActual / CONFIG.preguntas.length) * 100;
+      progressBar.style.width = `${progreso}%`;
+
+      questionText.textContent = item.pregunta;
+      optionsContainer.innerHTML = "";
+      feedbackText.textContent = "";
+      nextBtn.classList.add("hidden");
+
+      item.opciones.forEach((opcion, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opcion;
+        btn.addEventListener("click", () => seleccionarRespuesta(i, btn));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function seleccionarRespuesta(elegida, botonElegido) {
+      const item = CONFIG.preguntas[indiceActual];
+      const botones = optionsContainer.querySelectorAll(".opt-btn");
+
+      botones.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.correcta) {
+          b.classList.add("correct");
+        }
+      });
+
+      if (elegida === item.correcta) {
+        puntaje++;
+        feedbackText.textContent = item.feedbackOk;
+      } else {
+        botonElegido.classList.add("wrong");
+        feedbackText.textContent = item.feedbackMal;
+      }
+
+      nextBtn.textContent =
+        indiceActual === CONFIG.preguntas.length - 1
+          ? "Ver resultado →"
+          : "Siguiente pregunta →";
+      nextBtn.classList.remove("hidden");
+    }
+
+    nextBtn.addEventListener("click", () => {
+      indiceActual++;
+      if (indiceActual < CONFIG.preguntas.length) {
+        renderPregunta();
+      } else {
+        progressBar.style.width = "100%";
+        quizBody.classList.add("hidden");
+        quizResult.classList.remove("hidden");
+
+        const total = CONFIG.preguntas.length;
+        document.getElementById("result-title").textContent =
+          `Sacaste ${puntaje} de ${total} respuestas bien`;
+        document.getElementById("result-desc").textContent =
+          puntaje === total
+            ? "Impecable, aprobarías hasta un final de nosotros."
+            : "Alguna pifiaste, pero igual te ganaste la sorpresa.";
+      }
+    });
+
+    // ==========================================
+    // 4. DESBLOQUEO Y EFECTO DE CORAZONES
+    // ==========================================
+    function lanzarCorazones(cantidad = 18) {
+      const emojis = ["❤️", "💖", "🔥", "✨", "💘"];
+      for (let i = 0; i < cantidad; i++) {
+        setTimeout(() => {
+          const el = document.createElement("span");
+          el.className = "heart-particle";
+          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          el.style.left = `${Math.random() * 92 + 4}vw`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 3300);
+        }, i * 110);
+      }
+    }
+
+    document.getElementById("unlock-btn").addEventListener("click", () => {
+      document.getElementById("sorpresa-bloqueada").classList.add("hidden");
+      const desbloqueada = document.getElementById("sorpresa-desbloqueada");
+      desbloqueada.classList.remove("hidden");
+      desbloqueada.scrollIntoView({ behavior: "smooth", block: "center" });
+      lanzarCorazones(22);
+    });
+
+    document.getElementById("hearts-btn").addEventListener("click", () => {
+      lanzarCorazones(16);
+    });
+
+    renderPregunta();
+  </script>
+</body>
+</html>
